@@ -41,14 +41,8 @@ function Banner() {
             >
               Hair Transplant in Pokhara
               <br />
-              with advanced FUE-DHT
+              with advanced <span className="text-[#527E9F]">FUE-DHT</span>
               <br />
-              <span
-                className="font-editorial italic font-normal"
-                style={{ letterSpacing: "0.005em" }}
-              >
-                &ldquo;No Root Touch&rdquo;
-              </span>{" "}
               technique.
             </h1>
 
@@ -101,14 +95,8 @@ function Banner() {
         >
           Hair Transplant in Pokhara
           <br />
-          with advanced FUE-DHT
+          with advanced <span className="text-[#527E9F]">FUE-DHT</span>
           <br />
-          <span
-            className="font-editorial italic font-normal"
-            style={{ letterSpacing: "0.005em" }}
-          >
-            &ldquo;No Root Touch&rdquo;
-          </span>{" "}
           technique.
         </h1>
 

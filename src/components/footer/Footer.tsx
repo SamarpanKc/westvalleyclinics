@@ -50,7 +50,7 @@ function Footer() {
                 href="/skin"
                 className="text-sm text-white/70 hover:text-white transition-colors duration-[150ms]"
               >
-                Skin
+                Clinical Dermatology
               </Link>
             </li>
             <li>
@@ -66,7 +66,7 @@ function Footer() {
                 href="/aesthetics&antiaging"
                 className="text-sm text-white/70 hover:text-white transition-colors duration-[150ms]"
               >
-                Aesthetics &amp; Antiaging
+                Aesthetics &amp; Anti-Aging
               </Link>
             </li>
             <li>

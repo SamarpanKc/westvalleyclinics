@@ -23,7 +23,7 @@ const servicesData = [
     id: "exosome",
     tag: "Biostimulation",
     code: "EXOSOME",
-    title: "Exosome Hair Booster",
+    title: "Exosome + GFC Hair Booster",
     description:
       "Advanced non-surgical scalp biostimulation delivering biological signalling factors to revitalize hair follicles, reduce thinning, and promote denser, healthier hair.",
     image: "/images/hairTransplant/exosomehairBooster.jpg",

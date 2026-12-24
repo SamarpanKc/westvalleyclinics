@@ -46,7 +46,7 @@ const departmentOptions = [
   { label: "Hair Transplant", value: "Hair Transplant" },
   { label: "Skin", value: "Skin" },
   { label: "Aesthetics & Antiaging", value: "Aesthetics & Antiaging" },
-  { label: "General Consultation", value: "General Consultation" },
+  { label: "Plastic Surgery", value: "Plastic Surgery" },
 ];
 
 const timeSlotOptions = [
@@ -555,7 +555,7 @@ function BookAppointment() {
               {/* Clinical Assurance Note */}
               <div className="pt-1 text-center">
                 <p className="text-[12.5px] text-[#64748B]">
-                  Confidential medical consultation • New Road, Pokhara • Verified appointment confirmation
+                  Confidential medical consultation
                 </p>
               </div>
 

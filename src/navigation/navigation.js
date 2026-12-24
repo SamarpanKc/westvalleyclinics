@@ -1,6 +1,6 @@
 /**
  * Primary site navigation links.
- * Order: Hair Transplant · Skin (Skin, Plastic Surgery, Aesthetics & Antiaging) · Pharmacy · Our Team · Contact
+ * Order: Hair Transplant · Skin (Aesthetics & Anti-Aging, Clinical Dermatology, Plastic Surgery) · Pharmacy · Our Team · Contact
  *
  * Items with `children` open a menu on desktop and an expandable group
  * in the mobile drawer, so the parent label itself does not navigate.
@@ -20,19 +20,19 @@ const navigation = [
     path: "/skin",
     children: [
       {
+        id: "aesthetics&antiaging",
+        name: "Aesthetics & Anti-Aging",
+        path: "/aesthetics&antiaging",
+      },
+      {
         id: "skin-main",
-        name: "Skin",
+        name: "Clinical Dermatology",
         path: "/skin",
       },
       {
         id: "plastic-surgery",
         name: "Plastic Surgery",
         path: "/plastic-surgery",
-      },
-      {
-        id: "aesthetics&antiaging",
-        name: "Aesthetics & Antiaging",
-        path: "/aesthetics&antiaging",
       },
     ],
   },

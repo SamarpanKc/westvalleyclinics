@@ -3,19 +3,19 @@ import { scrollToContact } from "../../utils/scrollToContact";
 
 const treatments = [
   {
-    label: "Hair transplant & restoration",
+    label: "Hair Transplant & Restoration",
     note: "FUE & advanced grafting techniques",
   },
   {
-    label: "Skin, nail & STD conditions",
+    label: "Skin, Nail & STD Conditions",
     note: "Diagnosis-led, confidential care",
   },
   {
-    label: "Advanced aesthetic & anti-ageing treatments",
+    label: "Advanced Aesthetic & Anti-Ageing Treatments",
     note: "Non-surgical rejuvenation",
   },
   {
-    label: "Plastic, cosmetic & reconstructive surgery",
+    label: "Plastic, Cosmetic & Reconstructive Surgery",
     note: "Precision surgical outcomes",
   },
 ];
@@ -72,8 +72,8 @@ function AboutUs({ bookingHref = "/#contact" }) {
           {/* Content column */}
           <div className="lg:col-span-7 lg:pt-2">
             <p className="text-[15px] sm:text-[16px] leading-[1.8] text-[#536273]">
-              Located on New Road, Pokhara, we bring together experienced doctors, modern
-              technology, and a patient-first philosophy to treat you with the care you deserve.
+              Located on New Road, Pokhara, we combine 20+ years of clinical experience, advanced
+              medical equipment, and a patient-first philosophy to deliver the care you deserve.
             </p>
 
             {/* Stats strip */}
@@ -123,10 +123,10 @@ function AboutUs({ bookingHref = "/#contact" }) {
         <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl bg-[linear-gradient(135deg,#0E2236_0%,#2D4F6F_55%,#6A97BC_100%)] px-7 py-8 sm:flex-row sm:px-10 sm:py-9 lg:mt-16">
           <div className="text-center sm:text-left">
             <p className="text-[18px] font-semibold tracking-[-0.01em] text-white">
-              Ready for a change?
+              Considering treatment?
             </p>
             <p className="mt-1 text-[14px] text-white/70">
-              Book a one-on-one consultation with our specialists today.
+              Schedule a private consultation with our specialists.
             </p>
           </div>
           <Link
