@@ -55,20 +55,21 @@ function Banner() {
             </div>
           </div>
 
-          {/* Image block — natural cutout, width-controlled for landscape */}
+          {/* Image block — natural cutout, height-controlled for portrait */}
           <div className="w-[52%] xl:w-[54%] flex-shrink-0 flex items-end justify-center">
             <Image
-              src="/images/endocrine&nutrition/banner-v2.png"
+              src="/images/skin&aethetics/antiAgingHeroWestValley.webp"
               alt="West Valley Aesthetics & Anti-Ageing Specialist"
-              width={900}
-              height={700}
+              width={1084}
+              height={1500}
               priority
               className="select-none pointer-events-none"
               style={{
-                width: "100%",
-                height: "auto",
-                maxHeight: "620px",
+                height: "clamp(480px, 44vw, 700px)",
+                width: "auto",
+                maxWidth: "100%",
                 objectFit: "contain",
+                objectPosition: "bottom center",
               }}
             />
           </div>
@@ -115,10 +116,10 @@ function Banner() {
         {/* Natural cutout image */}
         <div className="w-full max-w-[400px] sm:max-w-[480px] md:max-w-[560px] mt-4">
           <Image
-            src="/images/endocrine&nutrition/banner-v2.png"
+            src="/images/skin&aethetics/antiAgingHeroWestValley.webp"
             alt="West Valley Aesthetics & Anti-Ageing Specialist"
-            width={900}
-            height={700}
+            width={1084}
+            height={1500}
             priority
             className="w-full h-auto object-contain select-none pointer-events-none"
           />

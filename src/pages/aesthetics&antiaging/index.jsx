@@ -74,7 +74,7 @@ function AestheticsAndAntiaging() {
 
         {/* 04 — HydraFacial MD */}
         <CardRight
-          img="/images/skin&aethetics/hydroFacial.png"
+          img="/images/skin&aethetics/hydraFacialWestValley.webp"
           tag="Clinical Cleanse &amp; Hydration"
           title="HydraFacial MD"
           description="HydraFacial delivers comprehensive, non-invasive clinical facial rejuvenation utilizing patented Vortex-Fusion technology. Through a simultaneous multi-step procedure, it gently exfoliates dull dead skin cells, suctions out congested pore debris and blackheads painlessly, and infuses the dermis with restorative peptides, hyaluronic acid, and potent antioxidants."
