@@ -82,7 +82,8 @@ export const dermatologyServices = [
     title: "Skin Infections",
     description:
       "Diagnosis and treatment of common bacterial, viral, fungal and parasitic skin infections.",
-    icon: "infection",
+    image: "/images/skin&aethetics/skinInfections.webp",
+    imageAlt: "Doctor examining a patient's skin under a magnifier lamp",
     conditions: [
       { name: "Fungal skin infections (tinea/ringworm)" },
       { name: "Cutaneous candidiasis" },
