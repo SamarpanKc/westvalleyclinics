@@ -120,7 +120,8 @@ export const dermatologyServices = [
     title: "Skin Lesions and Minor Dermatological Procedures",
     description:
       "Clinical assessment of skin growths and lesions, with diagnostic procedures or treatment where appropriate.",
-    icon: "lesion",
+    image: "/images/skin&aethetics/skinLesions.webp",
+    imageAlt: "Gloved hand marking a mole on a patient's leg before assessment",
     conditions: [
       { name: "Mole and naevus assessment" },
       { name: "Skin tags (acrochordons)" },
