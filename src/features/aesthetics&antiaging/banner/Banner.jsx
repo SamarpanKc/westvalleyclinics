@@ -58,9 +58,9 @@ function Banner() {
           {/* Image block — natural cutout, height-controlled for portrait */}
           <div className="w-[52%] xl:w-[54%] flex-shrink-0 flex items-end justify-center">
             <Image
-              src="/images/skin&aethetics/antiAgingHeroWestValley.webp"
+              src="/images/skin&aethetics/antiAgingHeroBrochure.webp"
               alt="West Valley Aesthetics & Anti-Ageing Specialist"
-              width={1084}
+              width={1094}
               height={1500}
               priority
               className="select-none pointer-events-none"
@@ -116,9 +116,9 @@ function Banner() {
         {/* Natural cutout image */}
         <div className="w-full max-w-[400px] sm:max-w-[480px] md:max-w-[560px] mt-4">
           <Image
-            src="/images/skin&aethetics/antiAgingHeroWestValley.webp"
+            src="/images/skin&aethetics/antiAgingHeroBrochure.webp"
             alt="West Valley Aesthetics & Anti-Ageing Specialist"
-            width={1084}
+            width={1094}
             height={1500}
             priority
             className="w-full h-auto object-contain select-none pointer-events-none"
