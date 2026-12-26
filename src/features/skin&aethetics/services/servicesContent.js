@@ -102,7 +102,8 @@ export const dermatologyServices = [
     title: "Skin Allergy and Immunodermatology",
     description:
       "Assessment of allergic and immune-mediated skin conditions, with testing when clinically indicated.",
-    icon: "allergy",
+    image: "/images/skin&aethetics/skinAllergy.webp",
+    imageAlt: "Doctor examining a rash on a patient's back with a magnifying glass",
     conditions: [
       { name: "Skin prick allergy testing" },
       { name: "Patch testing for contact allergies" },
