@@ -49,10 +49,10 @@ function Banner() {
           {/* Image block */}
           <div className="flex-shrink-0 flex items-end justify-center pl-8">
             <Image
-              src="/images/Plastic Surgery/surgeryBanner.png"
-              alt="West Valley Plastic Surgery Specialist"
-              width={1327}
-              height={1186}
+              src="/images/Plastic Surgery/drJaswanShakyaHero.webp"
+              alt="Dr. Jaswan Shakya, Plastic Surgeon at West Valley"
+              width={1147}
+              height={1662}
               priority
               className="select-none pointer-events-none"
               style={{
@@ -98,12 +98,12 @@ function Banner() {
           </button>
         </div>
 
-        <div className="w-full max-w-[340px] sm:max-w-[420px] md:max-w-[520px] mt-6 sm:mt-4">
+        <div className="w-full max-w-[300px] sm:max-w-[360px] md:max-w-[420px] mt-6 sm:mt-4">
           <Image
-            src="/images/Plastic Surgery/surgeryBanner.png"
-            alt="West Valley Plastic Surgery Specialist"
-            width={1327}
-            height={1186}
+            src="/images/Plastic Surgery/drJaswanShakyaHero.webp"
+            alt="Dr. Jaswan Shakya, Plastic Surgeon at West Valley"
+            width={1147}
+            height={1662}
             priority
             className="w-full h-auto object-contain object-top select-none pointer-events-none"
           />
