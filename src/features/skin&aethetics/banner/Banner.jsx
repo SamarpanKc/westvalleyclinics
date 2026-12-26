@@ -70,9 +70,10 @@ function Banner() {
               priority
               className="select-none pointer-events-none"
               style={{
-                height: "clamp(560px, 52vw, 880px)",
+                // Wide team photo: keep it smaller than the single-person heroes
+                height: "clamp(420px, 38vw, 640px)",
                 width: "auto",
-                maxWidth: "100%",
+                maxWidth: "min(100%, 48vw)",
                 objectFit: "contain",
                 objectPosition: "top center",
               }}
@@ -112,7 +113,7 @@ function Banner() {
           </button>
         </div>
 
-        <div className="w-full max-w-[380px] sm:max-w-[460px] md:max-w-[560px] mt-6 sm:mt-4">
+        <div className="w-full max-w-[300px] sm:max-w-[360px] md:max-w-[420px] mt-6 sm:mt-4">
           <Image
             src="/images/skin&aethetics/skinHeroTeam.webp"
             alt="West Valley clinical dermatology team"

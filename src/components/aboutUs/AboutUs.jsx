@@ -26,7 +26,21 @@ const stats = [
   { value: "4", label: "Specialised care disciplines" },
 ];
 
-function AboutUs({ bookingHref = "/#contact" }) {
+function AboutUs({
+  bookingHref = "/#contact",
+  // Optional overrides, e.g. the plastic surgery page's doctor profile.
+  // Leave them out to show the clinic's own About Us.
+  headingLead = "About",
+  headingAccent = "Us.",
+  image = "/images/about/DoctorConsultingPatientWestValley.jpg",
+  imageAlt = "Doctor consulting with a patient at West Valley Clinic",
+  imageClassName = "",
+  showBadge = true,
+  intro = "Located on New Road, Pokhara, we combine 20+ years of clinical experience, advanced medical equipment, and a patient-first philosophy to deliver the care you deserve.",
+  listTitle = "What we treat",
+  items = treatments,
+  closing = "Every treatment plan is built around you \u2014 your goals, your condition, your comfort. Safety, privacy, and natural results come first, always.",
+}) {
   return (
     <section className="relative overflow-hidden bg-[#f7f9fc] py-16 sm:py-20 lg:py-28" id="aboutUs">
       {/* Ambient background accent */}
@@ -41,7 +55,7 @@ function AboutUs({ bookingHref = "/#contact" }) {
               className="mt-4 font-semibold leading-[1.08] tracking-[-0.04em] text-[#0E1A2B]"
               style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
             >
-              About <span className="text-[#527E9F]">Us.</span>
+              {headingLead} <span className="text-[#527E9F]">{headingAccent}</span>
             </h2>
           </div>
         </div>
@@ -55,25 +69,26 @@ function AboutUs({ bookingHref = "/#contact" }) {
               <div className="absolute -inset-3 -z-10 rounded-[2rem] border border-[#527E9F]/20" />
               <div className="overflow-hidden rounded-[1.75rem]">
                 <img
-                  src="/images/about/DoctorConsultingPatientWestValley.jpg"
-                  alt="Doctor consulting with a patient at West Valley Clinic"
-                  className="h-[420px] w-full object-cover sm:h-[480px]"
+                  src={image}
+                  alt={imageAlt}
+                  className={"h-[420px] w-full object-cover sm:h-[480px] " + imageClassName}
                 />
               </div>
               {/* 20-year badge — tucked inside on mobile, half-outside from sm+ */}
+              {showBadge && (
               <img
                 src="/images/about/20yearsExperienceBatch.png"
                 alt="20 years of experience"
                 className="absolute bottom-1 right-1 h-[90px] w-[90px] translate-x-0 translate-y-0 sm:bottom-0 sm:right-0 sm:h-[128px] sm:w-[128px] sm:translate-x-1/2 sm:translate-y-1/2"
               />
+              )}
             </div>
           </div>
 
           {/* Content column */}
           <div className="lg:col-span-7 lg:pt-2">
             <p className="text-[15px] sm:text-[16px] leading-[1.8] text-[#536273]">
-              Located on New Road, Pokhara, we combine 20+ years of clinical experience, advanced
-              medical equipment, and a patient-first philosophy to deliver the care you deserve.
+              {intro}
             </p>
 
             {/* Stats strip */}
@@ -91,10 +106,10 @@ function AboutUs({ bookingHref = "/#contact" }) {
             {/* What we treat list */}
             <div className="mt-8">
               <h3 className="text-[13px] font-semibold tracking-wider text-[#527E9F] uppercase">
-                What we treat
+                {listTitle}
               </h3>
               <div className="mt-4 divide-y divide-[#EAECEF] rounded-2xl bg-white">
-                {treatments.map((treatment, index) => (
+                {items.map((treatment, index) => (
                   <div
                     key={treatment.label}
                     className="flex items-center gap-4 px-5 py-4 first:rounded-t-2xl last:rounded-b-2xl"
@@ -113,8 +128,7 @@ function AboutUs({ bookingHref = "/#contact" }) {
 
             {/* Value & philosophy */}
             <p className="mt-8 text-[15px] sm:text-[16px] leading-[1.8] text-[#536273]">
-              Every treatment plan is built around you &mdash; your goals, your condition, your comfort.
-              Safety, privacy, and natural results come first, always.
+              {closing}
             </p>
           </div>
         </div>

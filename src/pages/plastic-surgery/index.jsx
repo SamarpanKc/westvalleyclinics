@@ -9,6 +9,14 @@ import AboutUs from "../../components/aboutUs/AboutUs";
 import BookAppointment from "../../components/bookAppointment/BookAppointment";
 import { testimonialContent } from "../../features/plasticSurgery/testimonial/testimonialContent";
 
+
+const plasticSurgeryProcedures = [
+  { label: "Eyelid Surgery", note: "Asian eyelid surgery and blepharoplasty" },
+  { label: "Rhinoplasty & Facelift Surgery", note: "Nose and facial surgery" },
+  { label: "Breast Surgery & Body Contouring", note: "Breast and body procedures" },
+  { label: "Reconstructive & Corrective Surgery", note: "Scar revision and post-trauma reconstruction" },
+];
+
 function PlasticSurgeryPage() {
   return (
     <>
@@ -74,7 +82,18 @@ function PlasticSurgeryPage() {
         />
 
         <Testimonial testimonialContent={testimonialContent} />
-        <AboutUs />
+        <AboutUs
+          headingLead="About"
+          headingAccent="Dr. Jaswan Shakya."
+          image="/images/Plastic Surgery/drJaswanShakyaHero.webp"
+          imageAlt="Dr. Jaswan Shakya, plastic surgery doctor at West Valley"
+          imageClassName="object-top bg-[#EEF4FB]"
+          showBadge={false}
+          intro="Dr. Jaswan Shakya is the doctor for plastic, cosmetic and reconstructive surgery at West Valley Hair & Skin Clinic, on New Road, Pokhara."
+          listTitle="Procedures"
+          items={plasticSurgeryProcedures}
+          closing="Each case starts with an individual assessment and a treatment plan specific to the patient's condition. Safety, privacy and natural results come first."
+        />
         <BookAppointment />
       </main>
     </>
