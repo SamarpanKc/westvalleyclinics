@@ -1,7 +1,16 @@
 // img is on the right side of the card
+// Pass `images` (2 or more paths) instead of `img` to show a slow photo
+// slideshow in the same frame.
+import { useEffect, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, EffectFade, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/pagination";
 
 function CardRight({
   img = "",
+  images = [],
   title = "",
   tag = "",
   description = "",
@@ -65,7 +74,7 @@ function CardRight({
               overflow: "hidden",
             }}
           >
-            <img src={img} alt={title} className="w-full h-full object-cover" />
+            <CardImages img={img} images={images} title={title} />
             {tag && (
               <div className="absolute top-0 right-0 z-10">
                 <span className="inline-flex items-center bg-[#527E9F] px-3.5 py-1 text-[12px] font-semibold tracking-wide text-[#ffffff] rounded-bl-2xl">
@@ -77,6 +86,47 @@ function CardRight({
         </div>
       </div>
     </div>
+  );
+}
+
+function CardImages({ img, images, title }) {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const photos = images && images.length ? images : [img];
+
+  // Single photo, or first paint before the slideshow mounts
+  if (photos.length < 2 || !isMounted) {
+    return (
+      <img src={photos[0]} alt={title} className="w-full h-full object-cover" />
+    );
+  }
+
+  return (
+    <Swiper
+      modules={[Autoplay, EffectFade, Pagination]}
+      effect="fade"
+      fadeEffect={{ crossFade: true }}
+      autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+      pagination={{ clickable: true }}
+      loop
+      speed={700}
+      className="card-photo-swiper h-full w-full"
+    >
+      {photos.map((src, i) => (
+        <SwiperSlide key={src}>
+          <img
+            src={src}
+            alt={`${title} photo ${i + 1} of ${photos.length}`}
+            loading={i === 0 ? "eager" : "lazy"}
+            className="w-full h-full object-cover"
+          />
+        </SwiperSlide>
+      ))}
+    </Swiper>
   );
 }
 
