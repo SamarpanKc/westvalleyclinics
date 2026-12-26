@@ -63,9 +63,9 @@ function Banner() {
           {/* Image block */}
           <div className="flex-shrink-0 flex items-end justify-center pl-8 xl:pl-12">
             <Image
-              src="/images/skin&aethetics/skinHeroWestValley.webp"
+              src="/images/skin&aethetics/skinHeroStripedShirt.webp"
               alt="West Valley Skin Specialist"
-              width={921}
+              width={745}
               height={1500}
               priority
               className="select-none pointer-events-none"
@@ -114,9 +114,9 @@ function Banner() {
 
         <div className="w-full max-w-[380px] sm:max-w-[460px] md:max-w-[560px] mt-6 sm:mt-4">
           <Image
-            src="/images/skin&aethetics/skinHeroWestValley.webp"
+            src="/images/skin&aethetics/skinHeroStripedShirt.webp"
             alt="West Valley Skin Specialist"
-            width={921}
+            width={745}
             height={1500}
             priority
             className="w-full h-auto object-contain object-top select-none pointer-events-none"
