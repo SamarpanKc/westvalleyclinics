@@ -9,7 +9,16 @@ const teamMembers = [
     image: "/images/team/team dr PRAVIN BANIYA.png",
     bio: "Dr. Baniya leads West Valley's dermatology practice with a focus on medical and cosmetic skin care, treating conditions ranging from acne and pigmentation to complex inflammatory skin diseases.",
   },
-  
+  {
+    id: "dr-jaswan",
+    name: "Dr. Jaswan Shakya",
+    credential: "",
+    role: "Plastic Surgery",
+    image: "/images/Plastic Surgery/drJaswanShakyaHero.webp",
+    // Cut-out portrait: show the whole figure on the site's soft blue panel
+    imageFit: "contain",
+    bio: "Dr. Shakya sees patients for West Valley's plastic surgery service, which covers eyelid surgery, rhinoplasty, facelift, breast and body contouring, and reconstructive surgery.",
+  },
 ];
 
 function OurTeamSection() {
@@ -33,20 +42,27 @@ function OurTeamSection() {
         </div>
 
         {/* Members */}
-        <div className={teamMembers.length > 1 ? "grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" : "w-full max-w-[1080px]"}>
+        <div className={teamMembers.length > 1 ? "grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 max-w-[1080px]" : "w-full max-w-[1080px]"}>
           {teamMembers.map((member) => (
             <article key={member.id} className="flex flex-col">
               {/* Photo */}
               <div
-                className="relative mb-6 w-full overflow-hidden"
-                style={{ aspectRatio: teamMembers.length === 1 ? "3 / 2" : "3 / 4" }}
+                className={
+                  "relative mb-6 w-full overflow-hidden" +
+                  (member.imageFit === "contain" ? " bg-[#EEF4FB]" : "")
+                }
+                style={{ aspectRatio: teamMembers.length === 1 ? "3 / 2" : "4 / 3" }}
               >
                 <Image
                   src={member.image}
                   alt={member.name}
                   fill
-                  className="object-cover object-top"
-                  sizes={teamMembers.length === 1 ? "(max-width: 1024px) 100vw, 1080px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"} 
+                  className={
+                    member.imageFit === "contain"
+                      ? "object-contain object-bottom"
+                      : "object-cover object-top"
+                  }
+                  sizes={teamMembers.length === 1 ? "(max-width: 1024px) 100vw, 1080px" : "(max-width: 768px) 100vw, 540px"} 
                   priority={member.id === "dr-pravin"}
                 />
               </div>
