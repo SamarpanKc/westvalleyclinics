@@ -65,7 +65,8 @@ export const dermatologyServices = [
     title: "Nail Disorders",
     description:
       "Assessment and medical management of nail conditions affecting the fingernails and toenails.",
-    icon: "nail",
+    image: "/images/skin&aethetics/nailDisorders.webp",
+    imageAlt: "Clinician in gloves treating a toenail with a nail drill",
     conditions: [
       { name: "Fungal nail infections (onychomycosis)" },
       { name: "Ingrown toenails" },
