@@ -36,9 +36,12 @@ function AboutUs({
   imageAlt = "Doctor consulting with a patient at West Valley Clinic",
   imageClassName = "",
   showBadge = true,
-  intro = "Located on New Road, Pokhara, we combine 20+ years of clinical experience, advanced medical equipment, and a patient-first philosophy to deliver the care you deserve.",
+  intro = "Located on New Road, Pokhara, our clinical team brings 20+ years of experience, advanced medical equipment, and a patient-first philosophy to deliver the care you deserve.",
   listTitle = "What we treat",
   items = treatments,
+  ctaTitle = "Considering treatment?",
+  ctaText = "Schedule a private consultation with our specialists.",
+  ctaButton = "Book your consultation today",
   closing = "Every treatment plan is built around you \u2014 your goals, your condition, your comfort. Safety, privacy, and natural results come first, always.",
 }) {
   return (
@@ -137,10 +140,10 @@ function AboutUs({
         <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl bg-[linear-gradient(135deg,#0E2236_0%,#2D4F6F_55%,#6A97BC_100%)] px-7 py-8 sm:flex-row sm:px-10 sm:py-9 lg:mt-16">
           <div className="text-center sm:text-left">
             <p className="text-[18px] font-semibold tracking-[-0.01em] text-white">
-              Considering treatment?
+              {ctaTitle}
             </p>
             <p className="mt-1 text-[14px] text-white/70">
-              Schedule a private consultation with our specialists.
+              {ctaText}
             </p>
           </div>
           <Link
@@ -155,7 +158,7 @@ function AboutUs({
             id="about-us-book-btn"
             className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-5 py-3 sm:px-7 text-[14px] sm:text-[15px] font-medium tracking-normal text-[#0E2236] whitespace-nowrap transition-all duration-200 hover:brightness-95 active:scale-[0.98] cursor-pointer"
           >
-            Book your consultation today
+            {ctaButton}
           </Link>
         </div>
 

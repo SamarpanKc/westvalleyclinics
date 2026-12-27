@@ -50,7 +50,7 @@ function Footer() {
                 href="/skin"
                 className="text-sm text-white/70 hover:text-white transition-colors duration-[150ms]"
               >
-                Clinical Dermatology
+                Clinical Dermatology &amp; STDs
               </Link>
             </li>
             <li>

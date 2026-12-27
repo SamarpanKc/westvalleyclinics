@@ -27,7 +27,11 @@ export default function HairTransplant() {
         <HairTransplantResult />
         {/* <Team /> */}
         <Testimonial testimonialContent={testimonialContent} />
-        <AboutUs />
+        <AboutUs
+          ctaTitle="Worried about hair fall?"
+          ctaText="Book a private hair and scalp consultation with our specialists."
+          ctaButton="Book a hair consultation"
+        />
         <BookAppointment />
       </main>
     </>
