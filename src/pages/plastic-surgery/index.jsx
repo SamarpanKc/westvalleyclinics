@@ -10,11 +10,13 @@ import BookAppointment from "../../components/bookAppointment/BookAppointment";
 import { testimonialContent } from "../../features/plasticSurgery/testimonial/testimonialContent";
 
 
-const plasticSurgeryProcedures = [
-  { label: "Eyelid Surgery", note: "Asian eyelid surgery and blepharoplasty" },
-  { label: "Rhinoplasty & Facelift Surgery", note: "Nose and facial surgery" },
-  { label: "Breast Surgery & Body Contouring", note: "Breast and body procedures" },
-  { label: "Reconstructive & Corrective Surgery", note: "Scar revision and post-trauma reconstruction" },
+const plasticSurgeryExpertise = [
+  { label: "Asian Eyelid Surgery & Blepharoplasty", note: "Upper and lower eyelid surgery" },
+  { label: "Rhinoplasty", note: "Aesthetic and functional nose surgery" },
+  { label: "Facelift Surgery", note: "Face, jawline and neck" },
+  { label: "Breast Surgery", note: "Augmentation, reduction and lift" },
+  { label: "Body Contouring", note: "Liposuction and abdominoplasty" },
+  { label: "Reconstructive Surgery", note: "Scar revision and post-trauma repair" },
 ];
 
 function PlasticSurgeryPage() {
@@ -24,7 +26,7 @@ function PlasticSurgeryPage() {
         <title>Plastic &amp; Reconstructive Surgery in Pokhara | West Valley</title>
         <meta
           name="description"
-          content="Specialist plastic and reconstructive surgery at West Valley Medical Clinic in Pokhara. Asian eyelid surgery, blepharoplasty, rhinoplasty, facelift, breast surgery, body contouring and reconstructive procedures."
+          content="Plastic, reconstructive and cosmetic surgery in Pokhara with Dr. Jaswan Shakya, 15+ years of experience. Asian eyelid surgery, blepharoplasty, rhinoplasty, facelift, breast surgery and body contouring."
         />
       </Head>
 
@@ -86,15 +88,28 @@ function PlasticSurgeryPage() {
           headingLead="About"
           headingAccent="Dr. Jaswan Shakya."
           image="/images/Plastic Surgery/drJaswanShakyaHero.webp"
-          imageAlt="Dr. Jaswan Shakya, plastic surgery doctor at West Valley"
+          imageAlt="Dr. Jaswan Shakya, plastic, reconstructive and cosmetic surgeon at West Valley"
           imageClassName="object-top bg-[#EEF4FB]"
           showBadge={false}
-          intro="Dr. Jaswan Shakya is the doctor for plastic, cosmetic and reconstructive surgery at West Valley Hair & Skin Clinic, on New Road, Pokhara."
-          listTitle="Procedures"
-          items={plasticSurgeryProcedures}
+          experience={{
+            value: "15+ years",
+            label: "in plastic, reconstructive and cosmetic surgery",
+          }}
+          intro="Dr. Jaswan Shakya is a plastic, reconstructive and cosmetic surgeon with more than 15 years of experience. Dr. Shakya's expertise covers Asian eyelid surgery, blepharoplasty, rhinoplasty, facelift, breast surgery and body contouring."
+          listTitle="Areas of expertise"
+          items={plasticSurgeryExpertise}
           closing="Each case starts with an individual assessment and a treatment plan specific to the patient's condition. Safety, privacy and natural results come first."
+          ctaProminent
+          ctaTitle={
+            <>
+              Considering plastic or cosmetic surgery?{" "}
+              <span className="block">Talk to the surgeon first.</span>
+            </>
+          }
+          ctaText="Meet Dr. Jaswan Shakya in private for a surgical assessment. Ask about your options, risks and recovery, and plan the procedure around your anatomy and goals."
+          ctaButton="Book My Surgical Consultation"
         />
-        <BookAppointment />
+        <BookAppointment defaultDepartment="Plastic Surgery" />
       </main>
     </>
   );

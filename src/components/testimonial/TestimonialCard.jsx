@@ -4,7 +4,7 @@ import { Star } from "react-feather";
 function TestimonialCard({
   review = "",
   reviewUser = "",
-  role = "Hair Transplant Patient",
+  role = "",
   rating = 5,
 }) {
   return (
@@ -47,9 +47,11 @@ function TestimonialCard({
         <h4 className="text-[15px] sm:text-[16px] md:text-[17px] font-bold text-[#0E1A2B] leading-snug">
           {reviewUser}
         </h4>
-        <p className="mt-0.5 text-[12.5px] sm:text-[13.5px] md:text-[14px] font-medium text-[#4B5563]">
-          {role || "Hair Transplant Patient"}
-        </p>
+        {role && (
+          <p className="mt-0.5 text-[12.5px] sm:text-[13.5px] md:text-[14px] font-medium text-[#4B5563]">
+            {role}
+          </p>
+        )}
 
         {/* 5 Stars Underneath Name */}
         <div className="mt-2 sm:mt-2.5 flex items-center justify-center gap-1 text-black">

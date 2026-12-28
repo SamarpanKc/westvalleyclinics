@@ -1,7 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
 import Layout from "../../layout/BaseLayout";
-import AboutUs from "../../components/aboutUs/AboutUs";
 import { ArrowRight, ArrowUpRight } from "react-feather";
 
 const categories = [
@@ -61,13 +60,15 @@ function PharmacyPage() {
           {/* Background Image */}
           <div className="absolute inset-0">
             <img
-              src="/images/pharmacy/Pharmacy banner.jpg"
-              alt="West Valley Pharmacy curated healthcare, wellness, and beauty products"
-              className="w-full h-full object-cover object-center"
+              src="/images/pharmacy/pharmacyBannerFlipped.webp"
+              alt="Woman choosing a skincare product from the shelves at West Valley Pharmacy"
+              className="w-full h-full object-cover object-[84%_center] lg:object-center"
               style={{ filter: "brightness(0.72) contrast(1.04)" }}
             />
             {/* Scrim gradient for contrast and legibility */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#050E18]/90 via-[#050E18]/50 to-transparent" />
+            {/* Below lg the text sits on top of the photo, so darken the lower part */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,14,24,0.7)_0%,rgba(5,14,24,0.5)_65%,rgba(5,14,24,0.1)_100%)] lg:hidden" />
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/40 to-transparent" />
           </div>
 
@@ -87,7 +88,7 @@ function PharmacyPage() {
             </div> */}
 
             {/* Bottom Content Area */}
-            <div className="px-6 sm:px-10 lg:px-16 xl:px-20 pb-14 sm:pb-16 lg:pb-20 max-w-[720px]">
+            <div className="px-6 sm:px-10 lg:px-16 xl:px-20 pt-32 lg:pt-16 pb-14 sm:pb-16 lg:pb-20 max-w-[720px]">
               <h1
                 className="font-semibold text-white leading-[1.05] tracking-[-0.04em]"
                 style={{ fontSize: "clamp(36px, 5vw, 70px)" }}
@@ -236,11 +237,6 @@ function PharmacyPage() {
             </div>
           </div>
         </section>
-
-        {/* Shared AboutUs Section */}
-        <div>
-          <AboutUs bookingHref="/contact#contact" />
-        </div>
       </main>
     </>
   );

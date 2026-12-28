@@ -11,10 +11,10 @@ function SkinPage() {
   return (
     <>
       <Head>
-        <title>Clinical Dermatology Clinic in Pokhara | West Valley</title>
+        <title>Clinical Dermatology &amp; STDs in Pokhara | West Valley</title>
         <meta
           name="description"
-          content="Clinical dermatology in Pokhara at West Valley Hair & Skin Clinic. Assessment, diagnosis and treatment of skin, hair and nail conditions, from acne, eczema and psoriasis to pigmentation, infections, allergies and skin lesions."
+          content="Clinical dermatology and care for STDs in Pokhara at West Valley Hair & Skin Clinic. Diagnosis and treatment of acne, eczema, psoriasis, pigmentation, nail disorders, skin infections, allergies and sexually transmitted diseases."
         />
       </Head>
 
@@ -24,7 +24,7 @@ function SkinPage() {
 
         <Testimonial testimonialContent={testimonialContent} />
         <AboutUs />
-        <BookAppointment />
+        <BookAppointment defaultDepartment="Clinical Dermatology & STDs" />
       </main>
     </>
   );

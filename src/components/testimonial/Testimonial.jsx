@@ -6,25 +6,10 @@ import "swiper/css";
 import "swiper/css/navigation";
 import TestimonialCard from "./TestimonialCard";
 
-// Nepali / South Asian patient portrait photos for the review badge
-const nepaliAvatars = [
-  {
-    src: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=face",
-    alt: "Patient review",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=face",
-    alt: "Patient review",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face",
-    alt: "Patient review",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=face",
-    alt: "Patient review",
-  },
-];
+// The rating is typed in by hand, not loaded from Google.
+// Update it here when it changes on the clinic's listing.
+const googleRating = 4.8;
+const googleListingUrl = "https://www.google.com/maps?cid=10162021921793691915";
 
 // Star rating with 4.8 fractional star (80% cut on 5th star)
 function FractionalRatingStars({ rating = 4.8, size = 18, color = "#2D6A94" }) {
@@ -100,28 +85,23 @@ function Testimonial({ testimonialContent = [] }) {
             <span className="text-[#527E9F]">West Valley</span>
           </h2>
 
-          {/* Nepali People Avatars Stack + Fractional 4.8 Rating Stars */}
-          <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            {/* Overlapping Nepali People Avatar Images */}
-            <div className="flex -space-x-2.5 sm:-space-x-3 overflow-hidden">
-              {nepaliAvatars.map((person, idx) => (
-                <img
-                  key={idx}
-                  src={person.src}
-                  alt={person.alt}
-                  className="inline-block h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-white object-cover shadow-sm ring-1 ring-black/5"
-                />
-              ))}
+          {/* Google rating, linked so patients can read the real reviews */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 sm:mt-5">
+            <div className="flex items-center gap-2 tracking-normal">
+              <div aria-hidden="true">
+                <FractionalRatingStars rating={googleRating} size={18} color="#2D6A94" />
+              </div>
+              <span className="text-[16px] font-bold text-[#0E1A2B]">{googleRating}</span>
+              <span className="text-[15px] text-[#536273]">rating on Google</span>
             </div>
-
-            {/* Fractional Stars (4.8 rating with 5th star cut off at 80%) + Text */}
-            <div className="flex items-center gap-2 text-left">
-              <FractionalRatingStars rating={4.8} size={16} color="#2D6A94" />
-              <span className="text-[14px] sm:text-[15px] font-bold text-[#0E1A2B]">4.8</span>
-              <span className="text-[12px] sm:text-[13px] text-[#536273]">
-                from patient&apos;s google reviews
-              </span>
-            </div>
+            <a
+              href={googleListingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#2D4F6F] underline decoration-[#527E9F]/50 underline-offset-4 transition-colors duration-200 hover:decoration-[#2D4F6F]"
+            >
+              Read our Google reviews
+            </a>
           </div>
         </div>
 

@@ -3,10 +3,7 @@ import { scrollToContact } from "../../../utils/scrollToContact";
 
 function Banner() {
   return (
-    <section
-      className="relative w-full bg-[#EEF4FB] overflow-hidden"
-      style={{ minHeight: "calc(100vh - 88px)" }}
-    >
+    <section className="relative w-full bg-[#EEF4FB] overflow-hidden">
       {/* ── Background gradient ── */}
       <div className="absolute inset-0 pointer-events-none select-none z-0">
         <Image
@@ -14,7 +11,7 @@ function Banner() {
           alt=""
           fill
           priority
-          quality={100}
+          sizes="100vw"
           className="object-cover object-center"
         />
       </div>
@@ -22,107 +19,45 @@ function Banner() {
       {/* ── Bottom fade blending into next section ── */}
       <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 lg:h-28 bg-gradient-to-t from-white/70 to-transparent pointer-events-none z-20" />
 
-      {/* ═══════════════════════════════════════════
-          DESKTOP (lg+): Single flex row, max-width
-          capped and centered
-          ═══════════════════════════════════════════ */}
-      <div
-        className="hidden lg:flex items-center relative z-30 h-full"
-        style={{ minHeight: "calc(100vh - 88px)" }}
-      >
-        <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between px-10 xl:px-16 2xl:px-20">
-
-          {/* Text block */}
-          <div className="flex-1 max-w-[620px] xl:max-w-[680px] 2xl:max-w-[720px]">
-            <h1
-              className="font-semibold text-[#0E1A2B] leading-[1.13] tracking-[-0.03em]"
-              style={{ fontSize: "clamp(32px, 2.6vw, 62px)" }}
-            >
-              Enhance the{" "}
-              <span
-                className="font-editorial italic font-normal"
-                style={{ letterSpacing: "0.005em" }}
-              >
-                Natural Beauty
-              </span>{" "}
-              within you and Unveil the Best Version of Yourself
-            </h1>
-
-            {/* CTA — Book Your Consultant */}
-            <div className="mt-8">
-              <button
-                onClick={scrollToContact}
-                id="skin-banner-book-appointment-btn"
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[linear-gradient(135deg,#2D4F6F_0%,#6A97BC_100%)] text-white text-[15px] font-medium tracking-normal shadow-md hover:brightness-105 hover:shadow-lg active:scale-[0.98] transition-all duration-200 cursor-pointer"
-              >
-                Book Your Consultant
-              </button>
-            </div>
-          </div>
-
-          {/* Image block */}
-          <div className="flex-shrink-0 flex items-end justify-center pl-8 xl:pl-12">
-            <Image
-              src="/images/skin&aethetics/skinHeroTeam.webp"
-              alt="West Valley clinical dermatology team"
-              width={1291}
-              height={1500}
-              priority
-              className="select-none pointer-events-none"
-              style={{
-                // Wide team photo: keep it smaller than the single-person heroes
-                height: "clamp(420px, 38vw, 640px)",
-                width: "auto",
-                maxWidth: "min(100%, 48vw)",
-                objectFit: "contain",
-                objectPosition: "top center",
-              }}
-            />
-          </div>
-
-        </div>
-      </div>
-
-      {/* ═══════════════════════════════════════════
-          TABLET + MOBILE (< lg):
-          Text centred → Image below
-          ═══════════════════════════════════════════ */}
-      <div className="flex lg:hidden flex-col items-center relative z-30 pt-12 sm:pt-14 md:pt-16 pb-6 px-6 sm:px-10 md:px-16 text-center">
-        <h1
-          className="font-bold text-[#0E1A2B] leading-[1.15] tracking-[-0.03em]"
-          style={{ fontSize: "clamp(22px, 5.5vw, 46px)" }}
-        >
-          Enhance the{" "}
-          <span
-            className="font-editorial italic font-normal"
-            style={{ letterSpacing: "0.005em" }}
+      {/* Text above the photo up to lg, then side by side */}
+      <div className="relative z-30 mx-auto flex w-full max-w-[1600px] flex-col items-center px-6 pb-6 pt-12 text-center sm:px-10 sm:pt-14 md:px-16 md:pt-16 lg:min-h-[calc(100vh-88px)] lg:flex-row lg:justify-between lg:px-10 lg:py-10 lg:text-left xl:px-16 2xl:px-20">
+        <div className="max-w-[620px] lg:flex-1 xl:max-w-[680px] 2xl:max-w-[720px]">
+          <h1
+            className="font-semibold text-[#0E1A2B] leading-[1.1] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(32px, 4.4vw, 64px)" }}
           >
-            Natural Beauty
-          </span>{" "}
-          within you and Unveil the Best Version of Yourself
-        </h1>
+            <span className="block [text-wrap:balance]">
+              Skin concerns or&nbsp;STDs?
+            </span>{" "}
+            <span className="block [text-wrap:balance]">
+              Get checked in&nbsp;private.
+            </span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-[520px] text-[16px] leading-[1.7] tracking-normal text-[#536273] sm:text-[17px] lg:mx-0">
+            Our Clinical Dermatology &amp; STDs team in Pokhara listens,
+            examines the problem and plans the right treatment with you.
+          </p>
 
-        {/* CTA — Book Your Consultant button */}
-        <div className="mt-6 sm:mt-7 flex flex-col items-center">
           <button
+            type="button"
             onClick={scrollToContact}
-            id="skin-banner-book-appointment-btn-mobile"
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[linear-gradient(135deg,#2D4F6F_0%,#6A97BC_100%)] text-white text-[15px] font-medium tracking-normal shadow-md hover:brightness-105 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+            id="skin-banner-book-appointment-btn"
+            className="mt-8 inline-flex min-h-[48px] items-center justify-center px-8 py-3 rounded-full bg-[linear-gradient(135deg,#2D4F6F_0%,#4F7A9E_100%)] text-white text-[15px] font-medium tracking-normal hover:brightness-95 active:scale-[0.98] transition-[filter,transform] duration-200 cursor-pointer"
           >
-            Book Your Consultant
+            Book a Private Consultation
           </button>
         </div>
 
-        <div className="w-full max-w-[300px] sm:max-w-[360px] md:max-w-[420px] mt-6 sm:mt-4">
-          <Image
-            src="/images/skin&aethetics/skinHeroTeam.webp"
-            alt="West Valley clinical dermatology team"
-            width={1291}
-            height={1500}
-            priority
-            className="w-full h-auto object-contain object-top select-none pointer-events-none"
-          />
-        </div>
+        {/* Wide team photo: kept smaller than the single-person heroes */}
+        <Image
+          src="/images/skin&aethetics/skinHeroTeam.webp"
+          alt="Three members of the West Valley clinical team in uniform"
+          width={1291}
+          height={1500}
+          priority
+          sizes="(min-width: 1024px) 48vw, 420px"
+          className="pointer-events-none mt-8 h-auto w-full max-w-[300px] select-none object-contain object-top sm:max-w-[360px] md:max-w-[420px] lg:ml-8 lg:mt-0 lg:h-[clamp(420px,38vw,640px)] lg:w-auto lg:max-w-[48vw] xl:ml-12"
+        />
       </div>
     </section>
   );

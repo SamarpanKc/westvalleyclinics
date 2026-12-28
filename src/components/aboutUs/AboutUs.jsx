@@ -1,4 +1,5 @@
 import Link from "next/link";
+import cn from "classnames";
 import { scrollToContact } from "../../utils/scrollToContact";
 
 const treatments = [
@@ -7,7 +8,7 @@ const treatments = [
     note: "FUE & advanced grafting techniques",
   },
   {
-    label: "Skin, Nail & STD Conditions",
+    label: "Skin & Nail Conditions, STDs",
     note: "Diagnosis-led, confidential care",
   },
   {
@@ -36,12 +37,14 @@ function AboutUs({
   imageAlt = "Doctor consulting with a patient at West Valley Clinic",
   imageClassName = "",
   showBadge = true,
+  experience = null, // { value, label }, shown large above the intro
   intro = "Located on New Road, Pokhara, our clinical team brings 20+ years of experience, advanced medical equipment, and a patient-first philosophy to deliver the care you deserve.",
   listTitle = "What we treat",
   items = treatments,
   ctaTitle = "Considering treatment?",
   ctaText = "Schedule a private consultation with our specialists.",
   ctaButton = "Book your consultation today",
+  ctaProminent = false, // larger type and button for pages that lead to a booking
   closing = "Every treatment plan is built around you \u2014 your goals, your condition, your comfort. Safety, privacy, and natural results come first, always.",
 }) {
   return (
@@ -90,6 +93,19 @@ function AboutUs({
 
           {/* Content column */}
           <div className="lg:col-span-7 lg:pt-2">
+            {experience && (
+              <p className="mb-6 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-4">
+                <span
+                  className="flex-shrink-0 font-semibold leading-none tracking-[-0.04em] text-[#2D4F6F]"
+                  style={{ fontSize: "clamp(38px, 4vw, 54px)" }}
+                >
+                  {experience.value}
+                </span>
+                <span className="text-[16px] font-medium leading-snug tracking-normal text-[#0E2236] sm:text-[17px]">
+                  {experience.label}
+                </span>
+              </p>
+            )}
             <p className="text-[15px] sm:text-[16px] leading-[1.8] text-[#536273]">
               {intro}
             </p>
@@ -137,12 +153,32 @@ function AboutUs({
         </div>
 
         {/* CTA banner */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl bg-[linear-gradient(135deg,#0E2236_0%,#2D4F6F_55%,#6A97BC_100%)] px-7 py-8 sm:flex-row sm:px-10 sm:py-9 lg:mt-16">
-          <div className="text-center sm:text-left">
-            <p className="text-[18px] font-semibold tracking-[-0.01em] text-white">
+        <div
+          className={cn(
+            "mt-14 flex flex-col justify-between rounded-3xl lg:mt-16",
+            ctaProminent
+              ? "gap-7 bg-[linear-gradient(135deg,#0E2236_0%,#2D4F6F_100%)] px-6 py-8 sm:p-10 lg:flex-row lg:items-center lg:gap-10 lg:p-12"
+              : "items-center gap-6 bg-[linear-gradient(135deg,#0E2236_0%,#2D4F6F_55%,#6A97BC_100%)] px-7 py-8 sm:flex-row sm:px-10 sm:py-9"
+          )}
+        >
+          <div className={ctaProminent ? "max-w-[680px]" : "text-center sm:text-left"}>
+            <p
+              className={cn(
+                "font-semibold text-white",
+                ctaProminent
+                  ? "text-[25px] leading-[1.18] tracking-[-0.025em] [text-wrap:balance] sm:text-[28px] lg:text-[32px]"
+                  : "text-[18px] tracking-[-0.01em]"
+              )}
+            >
               {ctaTitle}
             </p>
-            <p className="mt-1 text-[14px] text-white/70">
+            <p
+              className={
+                ctaProminent
+                  ? "mt-4 text-[15px] leading-[1.7] tracking-normal text-white/85 sm:text-[16px]"
+                  : "mt-1 text-[14px] text-white/70"
+              }
+            >
               {ctaText}
             </p>
           </div>
@@ -156,7 +192,12 @@ function AboutUs({
               }
             }}
             id="about-us-book-btn"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-5 py-3 sm:px-7 text-[14px] sm:text-[15px] font-medium tracking-normal text-[#0E2236] whitespace-nowrap transition-all duration-200 hover:brightness-95 active:scale-[0.98] cursor-pointer"
+            className={cn(
+              "inline-flex shrink-0 items-center justify-center rounded-full bg-white tracking-normal text-[#0E2236] whitespace-nowrap transition-all duration-200 hover:brightness-95 active:scale-[0.98] cursor-pointer",
+              ctaProminent
+                ? "min-h-[54px] w-full px-2 py-3 text-[14px] font-semibold min-[360px]:text-[16px] focus-visible:outline-white sm:w-auto sm:self-start sm:px-8 lg:self-auto"
+                : "px-5 py-3 text-[14px] font-medium sm:px-7 sm:text-[15px]"
+            )}
           >
             {ctaButton}
           </Link>

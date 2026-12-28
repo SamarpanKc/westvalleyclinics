@@ -44,7 +44,7 @@ const schema = yup
 
 const departmentOptions = [
   { label: "Hair Transplant", value: "Hair Transplant" },
-  { label: "Skin", value: "Skin" },
+  { label: "Clinical Dermatology & STDs", value: "Clinical Dermatology & STDs" },
   { label: "Aesthetics & Antiaging", value: "Aesthetics & Antiaging" },
   { label: "Plastic Surgery", value: "Plastic Surgery" },
 ];
@@ -77,8 +77,13 @@ const formatPhone244 = (rawVal) => {
   return `${digits.slice(0, 2)} ${digits.slice(2, 6)} ${digits.slice(6, 10)}`;
 };
 
-function BookAppointment() {
+/**
+ * @param {string} [defaultDepartment] - a value from departmentOptions, for pages
+ * about one department. Leave it out on general pages so the patient chooses.
+ */
+function BookAppointment({ defaultDepartment = "" }) {
   const formRef = useRef(null);
+  const departmentRef = useRef(null);
   const timeDropdownRef = useRef(null);
   const dateInputRef = useRef(null);
 
@@ -86,7 +91,7 @@ function BookAppointment() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [status, setStatus] = useState(null);
 
-  const [selectedDept, setSelectedDept] = useState("Hair Transplant");
+  const [selectedDept, setSelectedDept] = useState(defaultDepartment);
   const [isTimeOpen, setIsTimeOpen] = useState(false);
   const [selectedTime, setSelectedTime] = useState("");
 
@@ -100,7 +105,7 @@ function BookAppointment() {
     resolver: yupResolver(schema),
     mode: "onTouched",
     defaultValues: {
-      department: "Hair Transplant",
+      department: defaultDepartment,
     },
   });
 
@@ -169,6 +174,14 @@ function BookAppointment() {
     setIsTimeOpen(false);
   };
 
+  // The department field is a hidden input, so the browser can't focus it.
+  // Take the patient up to the options instead.
+  const onInvalid = (formErrors) => {
+    if (!formErrors.department) return;
+    departmentRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    departmentRef.current?.querySelector("button")?.focus({ preventScroll: true });
+  };
+
   const onSubmit = async () => {
     if (!formRef.current) return;
 
@@ -193,8 +206,8 @@ function BookAppointment() {
       });
 
       reset();
-      setSelectedDept("Hair Transplant");
-      setValue("department", "Hair Transplant");
+      setSelectedDept(defaultDepartment);
+      setValue("department", defaultDepartment);
       setSelectedTime("");
 
       Swal.fire({
@@ -251,7 +264,7 @@ function BookAppointment() {
           <div className="rounded-[24px] p-6 sm:p-10 lg:p-12">
             <form
               ref={formRef}
-              onSubmit={handleSubmit(onSubmit)}
+              onSubmit={handleSubmit(onSubmit, onInvalid)}
               noValidate
               className="space-y-6"
             >
@@ -264,7 +277,7 @@ function BookAppointment() {
               />
 
               {/* Department Selection */}
-              <div>
+              <div ref={departmentRef} role="group" aria-label="Select department">
                 <label className="block text-[13px] font-semibold uppercase tracking-wider text-[#0E1A2B] mb-2.5">
                   Select Department <span className="text-red-500">*</span>
                 </label>
@@ -276,6 +289,7 @@ function BookAppointment() {
                       <button
                         key={dept.value}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => handleSelectDepartment(dept.value)}
                         className={`px-4 py-2.5 rounded-full text-[13.5px] font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2D4F6F] ${
                           isSelected

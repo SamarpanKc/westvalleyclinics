@@ -2,6 +2,8 @@
 
 function CardLeft({
   img = "",
+  imgAlt = "",
+  imgPosition = "center", // which part of the photo stays in view when it is cropped
   title = "",
   tag = "",
   description = "",
@@ -19,7 +21,12 @@ function CardLeft({
               overflow: "hidden",
             }}
           >
-            <img src={img} alt={title} className="w-full h-full object-cover" />
+            <img
+              src={img}
+              alt={imgAlt || title}
+              className="w-full h-full object-cover"
+              style={{ objectPosition: imgPosition }}
+            />
             {tag && (
               <div className="absolute top-0 right-0 z-10">
                 <span className="inline-flex items-center bg-[#527E9F] px-3.5 py-1 text-[12px] font-semibold tracking-wide text-[#ffffff] rounded-bl-2xl">

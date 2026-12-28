@@ -1,6 +1,7 @@
+import cn from "classnames";
 import { Droplet, Info, Layers, Search, Shield } from "react-feather";
 import { scrollToContact } from "../../../utils/scrollToContact";
-import { dermatologyServices } from "./servicesContent";
+import { dermatologyServices, stdCare } from "./servicesContent";
 
 // Icons for groups that don't have clinic photography yet
 const placeholderIcons = {
@@ -10,6 +11,11 @@ const placeholderIcons = {
   lesion: Search,
 };
 
+const quickLinks = [
+  ...dermatologyServices.map(({ id, title }) => ({ id, label: title })),
+  { id: stdCare.id, label: stdCare.navTitle },
+];
+
 const scrollToGroup = (event, id) => {
   const element = document.getElementById(id);
   if (!element) return;
@@ -17,14 +23,14 @@ const scrollToGroup = (event, id) => {
   element.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
-function ServiceImage({ service, number, imageRight }) {
+function ServiceImage({ service, imageRight }) {
   // Same organic corner the CardLeft / CardRight images use, mirrored by side
   const radius = imageRight ? "108px 16px 22px 22px" : "16px 22px 22px 108px";
   const Icon = placeholderIcons[service.icon] || Search;
 
   return (
     <div
-      className="relative w-full h-[240px] sm:h-[300px] md:h-full md:min-h-[340px] overflow-hidden border border-[#EAECEF]"
+      className="relative w-full h-[240px] sm:h-[300px] lg:h-full lg:min-h-[340px] overflow-hidden border border-[#EAECEF]"
       style={{ borderRadius: radius }}
     >
       {service.image ? (
@@ -33,15 +39,13 @@ function ServiceImage({ service, number, imageRight }) {
           alt={service.imageAlt || service.title}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: service.imagePosition }}
         />
       ) : (
         <div
           aria-hidden="true"
           className="absolute inset-0 flex items-center justify-center bg-[linear-gradient(135deg,#F7F9FC_0%,#DCE8F1_100%)]"
         >
-          <span className="absolute bottom-3 right-5 text-[96px] sm:text-[120px] font-semibold leading-none tracking-[-0.04em] text-[#527E9F]/10 select-none">
-            {number}
-          </span>
           <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white text-[#527E9F] border border-[#D8E7F1]">
             <Icon size={30} strokeWidth={1.5} />
           </span>
@@ -51,77 +55,159 @@ function ServiceImage({ service, number, imageRight }) {
   );
 }
 
+// Ruled rows: the name first, then a plain-language line under it.
+// With two columns, an odd last item takes the full row so no gap is left.
+function ConditionList({
+  title,
+  headingLevel: Heading = "h4",
+  items,
+  columns = 2,
+  className = "",
+}) {
+  return (
+    <div className={className}>
+      <Heading className="mb-3 text-[16px] font-semibold leading-snug tracking-[-0.01em] text-[#2D4F6F]">
+        {title}
+      </Heading>
+      <ul
+        className={cn(
+          "grid grid-cols-1 gap-x-8",
+          columns === 2 && "sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2"
+        )}
+      >
+        {items.map(({ name, hint }) => (
+          <li key={name} className="border-t border-[#E1E9F0] py-3 tracking-normal">
+            <span className="block text-[16px] font-medium leading-snug text-[#0E2236]">
+              {name}
+            </span>
+            {hint && (
+              <span className="mt-1 block text-[14px] leading-normal text-[#536273]">
+                {hint}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ServiceNote({ children }) {
+  return (
+    <p className="mt-5 flex gap-2.5 rounded-2xl bg-[#F7F9FC] border border-[#EAECEF] px-4 py-3 text-[13px] leading-relaxed tracking-normal text-[#536273]">
+      <Info
+        size={16}
+        className="mt-0.5 flex-shrink-0 text-[#527E9F]"
+        aria-hidden="true"
+      />
+      <span>{children}</span>
+    </p>
+  );
+}
+
 function ServiceCard({ service, index }) {
-  const number = String(index + 1).padStart(2, "0");
   const imageRight = index % 2 === 1;
 
   return (
     <article
       id={service.id}
-      className="scroll-mt-28 p-5 sm:p-8 lg:p-10 bg-white rounded-3xl flex flex-col md:grid md:grid-cols-12 gap-6 md:gap-10 lg:gap-12 md:items-stretch"
+      className="scroll-mt-28 p-5 sm:p-8 lg:p-10 bg-white rounded-3xl flex flex-col lg:grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 lg:items-stretch"
     >
-      {/* Image: always first on mobile, alternates sides from md up */}
+      {/* Image: on top for phones and tablets, alternates sides from lg up */}
       <div
         className={
-          "md:col-span-5 " + (imageRight ? "md:order-2" : "md:order-1")
+          "lg:col-span-5 " + (imageRight ? "lg:order-2" : "lg:order-1")
         }
       >
-        <ServiceImage service={service} number={number} imageRight={imageRight} />
+        <ServiceImage service={service} imageRight={imageRight} />
       </div>
 
       <div
         className={
-          "md:col-span-7 flex flex-col justify-center " +
-          (imageRight ? "md:order-1" : "md:order-2")
+          "lg:col-span-7 flex flex-col justify-center " +
+          (imageRight ? "lg:order-1" : "lg:order-2")
         }
       >
-        <span className="flex items-center justify-center h-7 w-7 rounded-full bg-[#EBF3F8] text-[11px] font-bold text-[#2D4F6F] tracking-wider">
-          {number}
-        </span>
-
-        <h3 className="mt-4 text-[22px] sm:text-[26px] font-semibold leading-snug text-[#0E1A2B] tracking-[-0.02em]">
+        <h3 className="text-[22px] sm:text-[26px] font-semibold leading-snug text-[#0E1A2B] tracking-[-0.02em]">
           {service.title}
         </h3>
-        <p className="mt-3 text-[15px] sm:text-[15.5px] leading-[1.78] text-[#536273]">
+        <p className="mt-3 text-[15px] sm:text-[15.5px] leading-[1.78] tracking-normal text-[#536273]">
           {service.description}
         </p>
 
-        <div className="mt-6 pt-5 border-t border-[#EDF2F7]">
-          <p className="text-[12px] font-semibold uppercase tracking-wider text-[#8A9BA8] mb-3">
-            What we assess and treat
-          </p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
-            {service.conditions.map((condition) => (
-              <li key={condition.name} className="flex gap-3">
-                <span
-                  aria-hidden="true"
-                  className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#527E9F]"
-                />
-                <span className="text-[14.5px] leading-[1.6] text-[#0E2236]">
-                  {condition.name}
-                  {condition.types && (
-                    <span className="block text-[13px] text-[#536273]">
-                      {condition.types.join(" · ")}
-                    </span>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {service.note && (
-          <p className="mt-5 flex gap-2.5 rounded-2xl bg-[#F7F9FC] border border-[#EAECEF] px-4 py-3 text-[13px] leading-relaxed text-[#536273]">
-            <Info
-              size={16}
-              className="mt-0.5 flex-shrink-0 text-[#527E9F]"
-              aria-hidden="true"
-            />
-            <span>{service.note}</span>
-          </p>
+        <ConditionList
+          title="What we assess and treat"
+          items={service.conditions}
+          className="mt-6 sm:mt-7"
+        />
+        {service.procedures && (
+          <ConditionList
+            title={service.proceduresTitle}
+            items={service.procedures}
+            className="mt-7"
+          />
         )}
+
+        {service.note && <ServiceNote>{service.note}</ServiceNote>}
       </div>
     </article>
+  );
+}
+
+function StdCare() {
+  return (
+    <section
+      id={stdCare.id}
+      aria-labelledby="std-care-title"
+      className="scroll-mt-20 bg-neutral-50 pt-16 sm:pt-20"
+    >
+      <div className="app-layout">
+        <div className="rounded-3xl bg-white p-5 sm:p-8 lg:p-10">
+          <div className="flex flex-col gap-6 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12">
+            <div className="md:order-2 md:col-span-5">
+              <ServiceImage service={stdCare} imageRight />
+            </div>
+            <div className="md:order-1 md:col-span-7">
+              <h2
+                id="std-care-title"
+                className="font-semibold leading-[1.12] tracking-[-0.03em] text-[#0E1A2B]"
+                style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}
+              >
+                {stdCare.title}
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.78] tracking-normal text-[#536273] sm:text-[16px]">
+                {stdCare.description}
+              </p>
+              <button
+                type="button"
+                onClick={scrollToContact}
+                id="std-care-book-btn"
+                className="mt-7 inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#2D4F6F] px-7 py-3 text-[15px] font-medium text-[#2D4F6F] transition-colors duration-200 hover:bg-[#2D4F6F] hover:text-white cursor-pointer"
+              >
+                Book a Private Consultation
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-10 lg:mt-10 lg:gap-12">
+            <ConditionList
+              title="When to get checked"
+              headingLevel="h3"
+              items={stdCare.symptoms.map((name) => ({ name }))}
+              columns={1}
+            />
+            <div>
+              <ConditionList
+                title="What we assess and treat"
+                headingLevel="h3"
+                items={stdCare.conditions.map((name) => ({ name }))}
+              />
+              <ServiceNote>{stdCare.note}</ServiceNote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -132,23 +218,21 @@ function Services() {
       <section className="bg-neutral-50 pt-16 sm:pt-20 lg:pt-24" id="dermatology-services">
         <div className="app-layout">
           <div className="mx-auto max-w-[760px] text-center">
-            <span className="text-[13px] font-semibold uppercase tracking-wider text-[#527E9F]">
-              Clinical Dermatology
-            </span>
             <h2
-              className="mt-3 font-semibold leading-[1.08] tracking-[-0.04em] text-[#0E1A2B]"
+              className="font-semibold leading-[1.08] tracking-[-0.04em] text-[#0E1A2B]"
               style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
             >
               Dermatology <span className="text-[#527E9F]">Services.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-7 text-[#536273] sm:text-[16px]">
+            <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-7 tracking-normal text-[#536273] sm:text-[16px]">
               At West Valley Hair &amp; Skin Clinic, our Clinical Dermatology
               service focuses on the assessment, diagnosis and treatment of
-              skin, hair and nail conditions. Our dermatology team provides
-              individualised care for common skin concerns, chronic
-              inflammatory disorders, infections, pigmentation changes, hair
-              loss and nail diseases. Diagnostic investigations and procedures
-              are recommended according to each patient&apos;s clinical needs.
+              skin and nail conditions and sexually transmitted diseases. Our
+              dermatology team provides individualised care for common skin
+              concerns, chronic inflammatory disorders, infections,
+              pigmentation changes and nail diseases. Diagnostic
+              investigations and procedures are recommended according to each
+              patient&apos;s clinical needs.
             </p>
           </div>
 
@@ -156,17 +240,14 @@ function Services() {
             aria-label="Dermatology service groups"
             className="mx-auto mt-8 flex max-w-[960px] flex-wrap justify-center gap-2"
           >
-            {dermatologyServices.map((service, i) => (
+            {quickLinks.map(({ id, label }) => (
               <a
-                key={service.id}
-                href={`#${service.id}`}
-                onClick={(event) => scrollToGroup(event, service.id)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#EAECEF] text-[13px] font-medium text-[#0E2236] transition-colors duration-200 hover:border-[#527E9F] hover:text-[#2D4F6F]"
+                key={id}
+                href={`#${id}`}
+                onClick={(event) => scrollToGroup(event, id)}
+                className="inline-flex min-h-[44px] items-center px-4 py-2 rounded-full bg-white border border-[#EAECEF] text-[13px] font-medium text-[#0E2236] transition-colors duration-200 hover:border-[#527E9F] hover:text-[#2D4F6F]"
               >
-                <span className="text-[11px] font-bold text-[#527E9F]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {service.title}
+                {label}
               </a>
             ))}
           </nav>
@@ -182,29 +263,34 @@ function Services() {
         </div>
       </section>
 
+      <StdCare />
+
       {/* ── Consultation call to action ── */}
       <section className="bg-neutral-50 pt-10 pb-4">
         <div className="app-layout">
-          <div className="rounded-3xl bg-white p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          {/* Dark panel so the booking action stands out from the white cards */}
+          <div className="rounded-3xl bg-[linear-gradient(135deg,#0E2236_0%,#2D4F6F_100%)] px-6 py-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7 lg:gap-10">
             <div className="max-w-[640px]">
-              <p className="text-[13px] font-semibold uppercase tracking-wider text-[#527E9F] mb-2.5">
-                Dermatology Consultation
-              </p>
-              <h3 className="text-[22px] sm:text-[26px] font-semibold leading-snug text-[#0E1A2B] tracking-[-0.02em]">
-                Concerned about your skin, hair or nails?
-              </h3>
-              <p className="mt-3 text-[15px] leading-[1.78] text-[#536273]">
-                Book a dermatology consultation at West Valley Hair &amp; Skin
-                Clinic for professional assessment and an appropriate treatment
-                plan.
+              <h2
+                className="font-semibold leading-[1.18] text-white tracking-[-0.025em] [text-wrap:balance]"
+                style={{ fontSize: "clamp(25px, 2.3vw, 30px)", color: "#ffffff" }}
+              >
+                Skin, hair or nail symptoms, or&nbsp;signs of&nbsp;STDs?{" "}
+                <span className="block">Get diagnosed early.</span>
+              </h2>
+              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] tracking-normal text-white/85">
+                Early treatment can relieve symptoms and lower the risk of
+                complications. Your doctor will examine you in private, advise
+                any tests you need and plan your treatment.
               </p>
             </div>
             <button
+              type="button"
               onClick={scrollToContact}
               id="dermatology-consultation-book-btn"
-              className="self-start md:self-auto flex-shrink-0 inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[linear-gradient(135deg,#2D4F6F_0%,#6A97BC_100%)] text-white text-[15px] font-medium shadow-md hover:brightness-105 hover:shadow-lg active:scale-[0.98] transition-all duration-200 cursor-pointer"
+              className="w-full sm:w-auto sm:self-start lg:self-auto flex-shrink-0 inline-flex min-h-[54px] items-center justify-center whitespace-nowrap px-4 sm:px-8 py-3 rounded-full bg-white text-[#0E2236] text-[16px] font-semibold hover:bg-[#EBF3F8] focus-visible:outline-white active:scale-[0.98] transition-[background-color,transform] duration-200 cursor-pointer"
             >
-              Book a Consultation
+              Book My Consultation Now
             </button>
           </div>
         </div>

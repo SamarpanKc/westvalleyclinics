@@ -32,7 +32,7 @@ export default function HairTransplant() {
           ctaText="Book a private hair and scalp consultation with our specialists."
           ctaButton="Book a hair consultation"
         />
-        <BookAppointment />
+        <BookAppointment defaultDepartment="Hair Transplant" />
       </main>
     </>
   );

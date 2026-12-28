@@ -6,6 +6,7 @@ const teamMembers = [
     name: "Dr. Pravin Baniya, MD & Team",
     credential: "",
     role: "Dermatologist",
+    experience: "20+ years of experience",
     image: "/images/team/team dr PRAVIN BANIYA.png",
     bio: "Dr. Baniya leads West Valley's dermatology practice with a focus on medical and cosmetic skin care, treating conditions ranging from acne and pigmentation to complex inflammatory skin diseases.",
   },
@@ -13,11 +14,12 @@ const teamMembers = [
     id: "dr-jaswan",
     name: "Dr. Jaswan Shakya",
     credential: "",
-    role: "Plastic Surgery",
+    role: "Plastic, Reconstructive & Cosmetic Surgeon",
+    experience: "15+ years of experience",
     image: "/images/Plastic Surgery/drJaswanShakyaHero.webp",
     // Cut-out portrait: show the whole figure on the site's soft blue panel
     imageFit: "contain",
-    bio: "Dr. Shakya sees patients for West Valley's plastic surgery service, which covers eyelid surgery, rhinoplasty, facelift, breast and body contouring, and reconstructive surgery.",
+    bio: "Dr. Shakya sees patients for West Valley's plastic surgery service, with expertise in Asian eyelid surgery, blepharoplasty, rhinoplasty, facelift, breast surgery and body contouring.",
   },
 ];
 
@@ -83,6 +85,11 @@ function OurTeamSection() {
                     </span>
                   )}
                 </h3>
+                {member.experience && (
+                  <p className="mt-1.5 text-[16px] font-semibold tracking-normal text-[#2D4F6F] sm:text-[17px]">
+                    {member.experience}
+                  </p>
+                )}
                 <p className="mt-3 text-[14px] sm:text-[15px] leading-[1.75] text-[#536273]">
                   {member.bio}
                 </p>
@@ -94,8 +101,8 @@ function OurTeamSection() {
         {/* Stats — plain text strip, no container */}
         <div className="mt-20 grid grid-cols-2 gap-y-10 sm:grid-cols-3 sm:gap-y-0">
           {[
-            { value: "20+", label: "Years combined experience" },
-            { value: "2,000+", label: "Patients treated" },
+            { value: "35+", label: "Years combined experience" },
+            { value: "20k+", label: "Patients treated" },
             { value: "4.8", label: "Google rating" },
           ].map(({ value, label }) => (
             <div key={label} className="flex flex-col">
