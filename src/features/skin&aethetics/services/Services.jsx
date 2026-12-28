@@ -275,13 +275,14 @@ function Services() {
                 className="font-semibold leading-[1.18] text-white tracking-[-0.025em] [text-wrap:balance]"
                 style={{ fontSize: "clamp(25px, 2.3vw, 30px)", color: "#ffffff" }}
               >
-                Skin, hair or nail symptoms, or&nbsp;signs of&nbsp;STDs?{" "}
-                <span className="block">Get diagnosed early.</span>
+                Skin, hair, nails or&nbsp;STDs.{" "}
+                <span className="block">You can talk to us about it.</span>
               </h2>
               <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] tracking-normal text-white/85">
-                Early treatment can relieve symptoms and lower the risk of
-                complications. Your doctor will examine you in private, advise
-                any tests you need and plan your treatment.
+                These concerns are more common than you may think, and many
+                can be treated. Your doctor listens first, examines you in
+                private and explains everything clearly, so you leave knowing
+                what to do next.
               </p>
             </div>
             <button
@@ -290,7 +291,7 @@ function Services() {
               id="dermatology-consultation-book-btn"
               className="w-full sm:w-auto sm:self-start lg:self-auto flex-shrink-0 inline-flex min-h-[54px] items-center justify-center whitespace-nowrap px-4 sm:px-8 py-3 rounded-full bg-white text-[#0E2236] text-[16px] font-semibold hover:bg-[#EBF3F8] focus-visible:outline-white active:scale-[0.98] transition-[background-color,transform] duration-200 cursor-pointer"
             >
-              Book My Consultation Now
+              Book My Private Visit
             </button>
           </div>
         </div>

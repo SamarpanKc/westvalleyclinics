@@ -22,7 +22,12 @@ function AestheticsAndAntiaging() {
         <Banner />
         <Services />
         <Testimonial testimonialContent={testimonialContent} />
-        <AboutUs />
+        <AboutUs
+          ctaTitle="Good aesthetic results begin with a medical assessment."
+          ctaText="Meet our dermatology and aesthetics team in private. We assess your skin and facial anatomy, explain the options that suit you, including their benefits, risks and recovery, and agree a treatment plan with you."
+          ctaButton="Book an Aesthetic Consultation"
+          ctaProminent
+        />
         <BookAppointment defaultDepartment="Aesthetics & Antiaging" />
       </main>
     </>

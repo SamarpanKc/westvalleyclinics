@@ -12,7 +12,7 @@ function Banner() {
         className="hidden lg:flex items-center relative z-30 w-full"
         style={{ minHeight: "calc(100vh - 88px)", maxHeight: "780px" }}
       >
-        <div className="w-full max-w-[1440px] mx-auto flex items-center justify-center px-10 xl:px-16 2xl:px-20 gap-10 xl:gap-14">
+        <div className="w-full max-w-[1440px] mx-auto self-stretch flex items-center justify-center px-10 xl:px-16 2xl:px-20 gap-10 xl:gap-14">
 
           {/* Text block — 40% */}
           <div className="w-[40%] xl:w-[38%] flex-shrink-0">
@@ -55,12 +55,12 @@ function Banner() {
             </div>
           </div>
 
-          {/* Image block — natural cutout, height-controlled for portrait */}
-          <div className="w-[52%] xl:w-[54%] flex-shrink-0 flex items-end justify-center">
+          {/* Image block: cutout stands on the bottom edge of the hero */}
+          <div className="w-[52%] xl:w-[54%] flex-shrink-0 self-end flex items-end justify-center">
             <Image
-              src="/images/skin&aethetics/antiAgingHeroBrochure.webp"
+              src="/images/skin&aethetics/antiAgingHeroCutout.webp"
               alt="West Valley Aesthetics & Anti-Ageing Specialist"
-              width={1094}
+              width={1093}
               height={1500}
               priority
               className="select-none pointer-events-none"
@@ -116,9 +116,9 @@ function Banner() {
         {/* Natural cutout image */}
         <div className="w-full max-w-[400px] sm:max-w-[480px] md:max-w-[560px] mt-4">
           <Image
-            src="/images/skin&aethetics/antiAgingHeroBrochure.webp"
+            src="/images/skin&aethetics/antiAgingHeroCutout.webp"
             alt="West Valley Aesthetics & Anti-Ageing Specialist"
-            width={1094}
+            width={1093}
             height={1500}
             priority
             className="w-full h-auto object-contain select-none pointer-events-none"

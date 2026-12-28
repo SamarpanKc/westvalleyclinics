@@ -23,7 +23,12 @@ function SkinPage() {
         <Services />
 
         <Testimonial testimonialContent={testimonialContent} />
-        <AboutUs />
+        <AboutUs
+          ctaTitle="The first step is simply a conversation."
+          ctaText="Tell a doctor what has been bothering you, at your own pace. Skin, hair, nail and sexual health concerns are all met with the same care, respect and privacy."
+          ctaButton="Talk to a Doctor in Private"
+          ctaProminent
+        />
         <BookAppointment defaultDepartment="Clinical Dermatology & STDs" />
       </main>
     </>
