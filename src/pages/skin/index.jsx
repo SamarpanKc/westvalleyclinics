@@ -14,7 +14,7 @@ function SkinPage() {
         <title>Clinical Dermatology &amp; STDs in Pokhara | West Valley</title>
         <meta
           name="description"
-          content="Clinical dermatology and care for STDs in Pokhara at West Valley Hair & Skin Clinic. Diagnosis and treatment of acne, eczema, psoriasis, pigmentation, nail disorders, skin infections, allergies and sexually transmitted diseases."
+          content="Clinical dermatology in New Road, Pokhara: acne, eczema, psoriasis, pigmentation, skin infections, nail disorders and allergies, with confidential testing and treatment for STDs & STIs at West Valley Hair & Skin Clinic."
         />
       </Head>
 

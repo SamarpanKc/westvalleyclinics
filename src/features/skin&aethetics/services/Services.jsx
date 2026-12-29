@@ -1,7 +1,8 @@
 import cn from "classnames";
 import { Droplet, Info, Layers, Search, Shield } from "react-feather";
 import { scrollToContact } from "../../../utils/scrollToContact";
-import { dermatologyServices, stdCare } from "./servicesContent";
+import Accordion from "../../../components/ui/Accordion";
+import { dermatologyIntro, dermatologyServices, stdCare } from "./servicesContent";
 
 // Icons for groups that don't have clinic photography yet
 const placeholderIcons = {
@@ -154,6 +155,42 @@ function ServiceCard({ service, index }) {
   );
 }
 
+const names = (list) => list.map((name) => ({ name }));
+
+/** Heading and text on the left, fold-out rows on the right from lg up. */
+function SplitPanel({ title, text, children, action }) {
+  return (
+    <div className="rounded-3xl bg-white p-5 sm:p-8 lg:grid lg:grid-cols-12 lg:gap-12 lg:p-10">
+      <div className="lg:col-span-5">
+        <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#0E1A2B] sm:text-[26px]">
+          {title}
+        </h3>
+        <p className="mt-3 text-[15px] leading-[1.78] tracking-normal text-[#536273] sm:text-[15.5px]">
+          {text}
+        </p>
+        {action}
+      </div>
+      <div className="mt-6 lg:col-span-7 lg:mt-0">{children}</div>
+    </div>
+  );
+}
+
+function StdBookButton({ id, className = "" }) {
+  return (
+    <button
+      type="button"
+      onClick={scrollToContact}
+      id={id}
+      className={cn(
+        "inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#2D4F6F] px-7 py-3 text-[15px] font-medium text-[#2D4F6F] transition-colors duration-200 hover:bg-[#2D4F6F] hover:text-white cursor-pointer",
+        className
+      )}
+    >
+      Book a Private Consultation
+    </button>
+  );
+}
+
 function StdCare() {
   return (
     <section
@@ -161,51 +198,86 @@ function StdCare() {
       aria-labelledby="std-care-title"
       className="scroll-mt-20 bg-neutral-50 pt-16 sm:pt-20"
     >
-      <div className="app-layout">
+      <div className="app-layout flex flex-col gap-6 sm:gap-8">
+        {/* Introduction, when to come in, and why early */}
         <div className="rounded-3xl bg-white p-5 sm:p-8 lg:p-10">
-          <div className="flex flex-col gap-6 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12">
-            <div className="md:order-2 md:col-span-5">
+          <div className="flex flex-col gap-6 sm:gap-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:order-2 lg:col-span-5">
               <ServiceImage service={stdCare} imageRight />
             </div>
-            <div className="md:order-1 md:col-span-7">
+            <div className="lg:order-1 lg:col-span-7">
               <h2
                 id="std-care-title"
-                className="font-semibold leading-[1.12] tracking-[-0.03em] text-[#0E1A2B]"
+                className="font-semibold leading-[1.12] tracking-[-0.03em] text-[#0E1A2B] [text-wrap:balance]"
                 style={{ fontSize: "clamp(26px, 3.4vw, 40px)" }}
               >
                 {stdCare.title}
               </h2>
-              <p className="mt-4 text-[15px] leading-[1.78] tracking-normal text-[#536273] sm:text-[16px]">
-                {stdCare.description}
-              </p>
-              <button
-                type="button"
-                onClick={scrollToContact}
-                id="std-care-book-btn"
-                className="mt-7 inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#2D4F6F] px-7 py-3 text-[15px] font-medium text-[#2D4F6F] transition-colors duration-200 hover:bg-[#2D4F6F] hover:text-white cursor-pointer"
-              >
-                Book a Private Consultation
-              </button>
+              {stdCare.intro.map((text) => (
+                <p
+                  key={text}
+                  className="mt-4 text-[15px] leading-[1.78] tracking-normal text-[#536273] sm:text-[16px]"
+                >
+                  {text}
+                </p>
+              ))}
+              <StdBookButton id="std-care-book-btn" className="mt-7" />
             </div>
           </div>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-10 lg:mt-10 lg:gap-12">
+          <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-10 lg:mt-12 lg:gap-12">
             <ConditionList
-              title="When to get checked"
+              title={stdCare.whenTitle}
               headingLevel="h3"
-              items={stdCare.symptoms.map((name) => ({ name }))}
+              items={names(stdCare.when)}
               columns={1}
             />
             <div>
               <ConditionList
-                title="What we assess and treat"
+                title={stdCare.whyTitle}
                 headingLevel="h3"
-                items={stdCare.conditions.map((name) => ({ name }))}
+                items={names(stdCare.why)}
+                columns={1}
               />
-              <ServiceNote>{stdCare.note}</ServiceNote>
+              <ServiceNote>
+                <strong className="font-semibold text-[#0E2236]">Important: </strong>
+                {stdCare.note}
+              </ServiceNote>
             </div>
           </div>
         </div>
+
+        {/* Conditions, grouped by cause */}
+        <div className="rounded-3xl bg-white p-5 sm:p-8 lg:p-10">
+          <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.02em] text-[#0E1A2B] sm:text-[26px]">
+            {stdCare.conditionsTitle}
+          </h3>
+          <p className="mt-3 max-w-[820px] text-[15px] leading-[1.78] tracking-normal text-[#536273] sm:text-[15.5px]">
+            {stdCare.conditionsText}
+          </p>
+          <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:gap-x-12">
+            {stdCare.conditionGroups.map((group) => (
+              <ConditionList
+                key={group.title}
+                title={group.title}
+                items={names(group.items)}
+                columns={1}
+              />
+            ))}
+          </div>
+        </div>
+
+        <SplitPanel title={stdCare.servicesTitle} text={stdCare.servicesText}>
+          <Accordion items={stdCare.services} headingLevel="h4" openFirst />
+        </SplitPanel>
+
+        <SplitPanel
+          title={stdCare.faqTitle}
+          text={stdCare.faqText}
+          action={<StdBookButton id="std-faq-book-btn" className="mt-6" />}
+        >
+          <Accordion items={stdCare.faqs} headingLevel="h4" />
+        </SplitPanel>
       </div>
     </section>
   );
@@ -214,25 +286,44 @@ function StdCare() {
 function Services() {
   return (
     <>
-      {/* ── Section heading + quick links ── */}
+      {/* ── Introduction, service areas + quick links ── */}
       <section className="bg-neutral-50 pt-16 sm:pt-20 lg:pt-24" id="dermatology-services">
         <div className="app-layout">
-          <div className="mx-auto max-w-[760px] text-center">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <h2
+                className="font-semibold leading-[1.08] tracking-[-0.04em] text-[#0E1A2B] [text-wrap:balance]"
+                style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
+              >
+                Clinical Dermatology in{" "}
+                <span className="text-[#527E9F]">Pokhara, Nepal.</span>
+              </h2>
+              <p className="mt-5 text-[17px] font-medium leading-[1.6] tracking-normal text-[#0E2236] sm:text-[18px]">
+                {dermatologyIntro.lead}
+              </p>
+            </div>
+            <div className="mt-5 lg:col-span-7 lg:mt-1">
+              {dermatologyIntro.paragraphs.map((text) => (
+                <p
+                  key={text}
+                  className="mb-4 text-[15px] leading-[1.8] tracking-normal text-[#536273] last:mb-0 sm:text-[16px]"
+                >
+                  {text}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-[760px] text-center sm:mt-16 lg:mt-20">
             <h2
-              className="font-semibold leading-[1.08] tracking-[-0.04em] text-[#0E1A2B]"
-              style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
+              className="font-semibold leading-[1.1] tracking-[-0.035em] text-[#0E1A2B] [text-wrap:balance]"
+              style={{ fontSize: "clamp(26px, 3.2vw, 40px)" }}
             >
-              Dermatology <span className="text-[#527E9F]">Services.</span>
+              Our clinical dermatology{" "}
+              <span className="text-[#527E9F]">services.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-7 tracking-normal text-[#536273] sm:text-[16px]">
-              At West Valley Hair &amp; Skin Clinic, our Clinical Dermatology
-              service focuses on the assessment, diagnosis and treatment of
-              skin and nail conditions and sexually transmitted diseases. Our
-              dermatology team provides individualised care for common skin
-              concerns, chronic inflammatory disorders, infections,
-              pigmentation changes and nail diseases. Diagnostic
-              investigations and procedures are recommended according to each
-              patient&apos;s clinical needs.
+            <p className="mx-auto mt-4 max-w-[600px] text-[15px] leading-7 tracking-normal text-[#536273] sm:text-[16px]">
+              {dermatologyIntro.servicesText}
             </p>
           </div>
 

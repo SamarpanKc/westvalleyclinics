@@ -48,15 +48,16 @@ function Banner() {
           </button>
         </div>
 
-        {/* Wide team photo: kept smaller than the single-person heroes */}
+        {/* Same corner shape as the service photos further down the page */}
         <Image
-          src="/images/skin&aethetics/skinHeroTeam.webp"
-          alt="Three members of the West Valley clinical team in uniform"
-          width={1291}
-          height={1500}
+          src="/images/skin&aethetics/skinInfections.webp"
+          alt="Doctor examining a patient's skin under a magnifier lamp"
+          width={1400}
+          height={981}
           priority
-          sizes="(min-width: 1024px) 48vw, 420px"
-          className="pointer-events-none mt-8 h-auto w-full max-w-[300px] select-none object-contain object-top sm:max-w-[360px] md:max-w-[420px] lg:ml-8 lg:mt-0 lg:h-[clamp(420px,38vw,640px)] lg:w-auto lg:max-w-[48vw] xl:ml-12"
+          sizes="(min-width: 1024px) 42vw, (min-width: 640px) 560px, 100vw"
+          className="mb-8 mt-9 aspect-[7/5] h-auto w-full max-w-[560px] select-none object-cover pointer-events-none lg:mb-0 lg:ml-10 lg:mt-0 lg:aspect-[6/5] lg:w-[42%] lg:max-w-[660px] lg:flex-shrink-0 xl:ml-14"
+          style={{ borderRadius: "clamp(64px, 8vw, 108px) 16px 22px 22px", objectPosition: "60% center" }}
         />
       </div>
     </section>

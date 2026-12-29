@@ -4,6 +4,7 @@ import Banner from "../../features/aesthetics&antiaging/banner/Banner";
 import Services from "../../features/aesthetics&antiaging/services/Services";
 import Testimonial from "../../components/testimonial/Testimonial";
 import AboutUs from "../../components/aboutUs/AboutUs";
+import Faq from "../../features/aesthetics&antiaging/faq/Faq";
 import BookAppointment from "../../components/bookAppointment/BookAppointment";
 import { testimonialContent } from "../../features/aesthetics&antiaging/testimonial/testimonialContent";
 
@@ -14,7 +15,7 @@ function AestheticsAndAntiaging() {
         <title>Aesthetics &amp; Anti-Ageing in Pokhara | West Valley</title>
         <meta
           name="description"
-          content="Personalised aesthetic and anti-ageing treatments at West Valley Medical Clinic in Pokhara. Ultraformer III, Pico Laser, CO₂ Laser, HydraFacial, Botulinum Toxin, Dermal Fillers, Skin Boosters, Profhilo and more."
+          content="Advanced aesthetics and anti-ageing treatments at West Valley Hair & Skin Clinic, New Road, Pokhara: Ultraformer III, Pico laser, fractional CO₂ laser, laser hair reduction, botulinum toxin, dermal fillers, skin boosters and Profhilo."
         />
       </Head>
 
@@ -28,6 +29,7 @@ function AestheticsAndAntiaging() {
           ctaButton="Book an Aesthetic Consultation"
           ctaProminent
         />
+        <Faq />
         <BookAppointment defaultDepartment="Aesthetics & Antiaging" />
       </main>
     </>
